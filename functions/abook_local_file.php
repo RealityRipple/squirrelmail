@@ -102,11 +102,13 @@ class abook_local_file extends addressbook_backend {
 
         if(is_array($param)) {
             if(empty($param['filename'])) {
-                return $this->set_error('Invalid parameters');
+                $this->set_error('Invalid parameters');
+                return;
             }
             if(!is_string($param['filename'])) {
-                return $this->set_error($param['filename'] . ': '.
-                     _("Not a file name"));
+                $this->set_error($param['filename'] . ': '.
+                    _("Not a file name"));
+                return;
             }
 
             $this->filename = $param['filename'];

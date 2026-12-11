@@ -81,7 +81,7 @@ TODO: Constructors should not return anything.
         $this->STREAM = $Reader;
         if ($this->STREAM->error>0) {
             $this->error=1;
-            return false;
+            return;
         }
         $magic = $this->readint();
         if ($magic == $MAGIC1) {
@@ -90,7 +90,7 @@ TODO: Constructors should not return anything.
             $this->BYTEORDER = 1;
         } else {
             $this->error = 1; // not MO file
-            return false;
+            return;
         }
 
         // FIXME: Do we care about revision? We should.

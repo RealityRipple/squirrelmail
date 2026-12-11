@@ -167,14 +167,16 @@ class abook_database extends addressbook_backend {
             $error  = _("Could not find or include PHP PDO or PEAR database functions required for the database backend.") . "\n";
             $error .= sprintf(_("PDO should come preinstalled with PHP version 5.1 or higher. Otherwise, is PEAR installed, and is the include path set correctly to find %s?"), 'DB.php') . "\n";
             $error .= _("Please contact your system administrator and report this error.");
-            return $this->set_error($error);
+            $this->set_error($error);
+            return;
         }
 
         if (is_array($param)) {
             if (empty($param['dsn']) ||
                 empty($param['table']) ||
                 empty($param['owner'])) {
-                return $this->set_error('Invalid parameters');
+                $this->set_error('Invalid parameters');
+                return;
             }
 
             $this->dsn   = $param['dsn'];
@@ -209,7 +211,8 @@ class abook_database extends addressbook_backend {
             $this->open(true);
         }
         else {
-            return $this->set_error('Invalid argument to constructor');
+            $this->set_error('Invalid argument to constructor');
+            return;
         }
     }
 

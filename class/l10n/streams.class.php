@@ -73,11 +73,11 @@ TODO: Constructors should not return anything.
             $this->_fd = fopen($filename,'rb');
             if (!$this->_fd) {
                 $this->error = 3; // Cannot read file, probably permissions
-                return false;
+                return;
             }
         } else {
             $this->error = 2; // File doesn't exist
-            return false;
+            return;
         }
     }
 
